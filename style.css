@@ -1,240 +1,349 @@
+/* Design System Institucional BMC — Azul Profundo, Azul Real e Branco Executivo */
 :root {
-  color-scheme: dark;
-  --background: #0b0f17;
-  --surface: #121923;
-  --surface-hover: #19232f;
-  --border: #303c4b;
-  --text: #f4f4f6;
-  --secondary: #adb8c8;
-  --accent: #e5c28c;
-  --accent-surface: #201d1a;
-  --accent-hover: #2c251d;
-  --accent-border: #98774f;
-  --focus: #f3c987;
-  --glow: #1c2837;
-  --avatar-surface: #202b39;
-  --avatar-text: #e8c99a;
-}
+  --blue-950: #031734;
+  --blue-900: #06224d;
+  --blue-700: #0d47a1;
+  --blue-700-hover: #093b8a;
+  --blue-600: #1d5fd1;
+  --blue-100: #e6f0ff;
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #f6f7f9;
+  --bg: #f6f8fc;
   --surface: #ffffff;
-  --surface-hover: #eff3f8;
-  --border: #c1cbd7;
-  --text: #182234;
-  --secondary: #4e5c6f;
-  --accent: #68471f;
-  --accent-surface: #fff8ed;
-  --accent-hover: #f8ecd9;
-  --accent-border: #a07a4b;
-  --focus: #80501d;
-  --glow: #dee7f0;
-  --avatar-surface: #e4ebf3;
-  --avatar-text: #68471f;
+  --surface-hover: #f0f5fc;
+  --border: #e5eaf2;
+  --border-strong: #c7ccd6;
+
+  --text: #0b1b33;
+  --text-soft: #5c667a;
+  --accent: #0d47a1;
+  --icon-bg: #e6f0ff;
+  --shadow: 0 8px 24px rgba(6, 34, 77, 0.06);
+  --shadow-hover: 0 12px 28px rgba(13, 71, 161, 0.14);
+
+  --font-title: "Sora", "Inter", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
-* { box-sizing: border-box; }
+html[data-theme="dark"] {
+  --bg: #041226;
+  --surface: #071c3b;
+  --surface-hover: #0c264f;
+  --border: rgba(184, 200, 232, 0.16);
+  --border-strong: rgba(184, 200, 232, 0.28);
 
+  --text: #f3f7ff;
+  --text-soft: #b8c8e8;
+  --accent: #6ea3ff;
+  --icon-bg: rgba(29, 95, 209, 0.24);
+  --shadow: 0 12px 30px rgba(2, 10, 24, 0.45);
+  --shadow-hover: 0 14px 32px rgba(13, 71, 161, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
-  min-block-size: 100vh;
-  background: radial-gradient(ellipse 42rem 29rem at 50% -10rem, var(--glow), transparent 82%), var(--background);
-  color: var(--text);
-  font: 1rem / 1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-[hidden] { display: none !important; }
-
-.page {
-  inline-size: min(100% - 2rem, 32.5rem);
-  margin-inline: auto;
-  padding-block: clamp(1rem, 3.5vw, 2.25rem) 1.65rem;
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .25rem .6rem;
-  padding-block-end: .65rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.text-button {
-  display: inline-flex;
-  gap: .44rem;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding: .45rem .55rem;
-  border: 0;
-  border-radius: .5rem;
-  background: transparent;
-  color: var(--secondary);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.text-button:hover { color: var(--text); background: var(--surface-hover); }
-.text-button svg, .place svg { flex: 0 0 auto; width: 1.025rem; height: 1.025rem; }
-.text-button .moon-icon, [data-theme="light"] .text-button .sun-icon { display: none; }
-[data-theme="light"] .text-button .moon-icon { display: block; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-
-.manual-copy {
-  display: grid;
-  gap: .35rem;
-  margin-block-start: .75rem;
-  padding: .75rem;
-  border: 1px solid var(--border);
-  border-radius: .65rem;
-  background: var(--surface);
-}
-
-.manual-copy input {
-  inline-size: 100%;
-  padding: .4rem;
-  border: 1px solid var(--border);
-  border-radius: .3rem;
-  color: var(--text);
-  background: var(--background);
-  font: inherit;
-}
-
-.profile {
-  display: grid;
-  justify-items: center;
-  padding-block: 1.75rem 1.65rem;
-  text-align: center;
-}
-
-.avatar {
-  position: relative;
-  display: grid;
-  place-items: center;
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
-  overflow: hidden;
-  border: 1px solid var(--accent-border);
-  border-radius: 50%;
-  background: var(--avatar-surface);
-  color: var(--avatar-text);
-  box-shadow: 0 0 0 5px var(--background), 0 0 0 6px var(--border);
-}
-
-.avatar-initials { font: 600 1.65rem / 1 Georgia, serif; letter-spacing: -.04em; }
-
-.avatar img {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  visibility: hidden;
-}
-
-.avatar img.is-loaded { visibility: visible; }
-
-h1 {
-  margin: 1rem 0 .36rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.15rem, 8.5vw, 3.1rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -.045em;
-}
-
-.profile-description {
-  max-inline-size: 40ch;
-  margin: 0;
-  color: var(--secondary);
-  line-height: 1.55;
-}
-
-.place {
-  display: flex;
-  align-items: center;
-  gap: .38rem;
-  margin: .7rem 0 0;
-  color: var(--accent);
-  font-size: .875rem;
-  font-weight: 550;
-}
-
-.link-list {
-  display: grid;
-  gap: .65rem;
-  margin: 0;
   padding: 0;
-  list-style: none;
-}
-
-.link-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: .85rem;
-  min-block-size: 4rem;
-  padding: .63rem .85rem;
-  border: 1px solid var(--border);
-  border-radius: .85rem;
-  background: var(--surface);
+  min-height: 100%;
+  background: var(--bg);
   color: var(--text);
-  text-decoration: none;
-  transition: transform 160ms ease;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-.link-card:hover { border-color: var(--secondary); background: var(--surface-hover); }
-.link-card.featured { border-color: var(--accent-border); background: var(--accent-surface); }
-.link-card.featured:hover { background: var(--accent-hover); }
-.link-card.featured .card-icon { border-color: var(--accent-border); color: var(--accent); }
-
-.card-icon {
-  display: grid;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: .55rem;
-  color: var(--secondary);
-}
-
-.card-icon svg { width: 1.25rem; height: 1.25rem; }
-.card-text { display: grid; overflow-wrap: anywhere; }
-.link-title { font-weight: 650; line-height: 1.36; }
-.link-subtitle { color: var(--secondary); font-size: .875rem; line-height: 1.42; }
-
-.footer {
-  margin-block-start: 1.45rem;
-  color: var(--secondary);
-  font-size: .8125rem;
-  text-align: center;
+:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
 }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip-path: inset(50%);
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
-@media (min-width: 32.5rem) {
-  .profile { padding-block: 2.05rem 1.8rem; }
-  .link-card { min-block-size: 4.2rem; padding-inline: 1rem; }
+/* Faixa Superior Institucional — Azul Profundo BMC (#06224D) */
+.hero-band {
+  background: linear-gradient(145deg, #06224d 0%, #031734 100%);
+  color: #ffffff;
+  padding: 18px 18px 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(3, 23, 52, 0.24);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .link-card:hover { transform: translateY(-1px); }
+.hero-inner {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6f0ff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.text-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.text-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+html[data-theme="light"] .sun-icon { display: none; }
+html[data-theme="dark"] .moon-icon { display: none; }
+
+.manual-copy {
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.manual-copy label {
+  display: block;
+  font-size: 0.78rem;
+  color: #b8c8e8;
+  margin-bottom: 6px;
+}
+
+.manual-copy input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #031734;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.profile {
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #0d47a1;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 26px rgba(3, 23, 52, 0.45);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.avatar-initials {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.55rem;
+  color: #ffffff;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatar img.is-loaded { opacity: 1; }
+
+.profile h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-title);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.profile-description {
+  margin: 0 auto 10px;
+  max-width: 44ch;
+  font-size: 0.92rem;
+  color: #d8e3f7;
+}
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b8c8e8;
+}
+
+.place svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Lista de Links Executivos */
+.page {
+  max-width: 540px;
+  margin: -22px auto 0;
+  padding: 0 18px 40px;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--icon-bg);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.link-title {
+  font-family: var(--font-title);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.link-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.card-arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.link-card:hover .card-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+/* Destaque Principal — Azul Real Oficial BMC (#0D47A1) */
+.link-card.featured {
+  background: linear-gradient(135deg, #0d47a1 0%, #1d5fd1 100%);
+  border-color: #0d47a1;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(13, 71, 161, 0.28);
+}
+
+.link-card.featured:hover {
+  background: linear-gradient(135deg, #093b8a 0%, #0d47a1 100%);
+  border-color: #093b8a;
+}
+
+.link-card.featured .card-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.link-card.featured .link-subtitle {
+  color: #e6f0ff;
+}
+
+.link-card.featured .card-arrow,
+.link-card.featured:hover .card-arrow {
+  color: #ffffff;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 420px) {
+  .hero-band { padding: 14px 14px 38px; }
+  .page { padding: 0 14px 32px; }
+  .profile h1 { font-size: 1.45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link-card { transition: none; }
+  * { transition: none !important; }
 }
