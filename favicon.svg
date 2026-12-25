@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="11" fill="#0b0f17"/>
-  <rect x="2.5" y="2.5" width="43" height="43" rx="8.5" fill="none" stroke="#98774f"/>
-  <path d="M20 17h-4a5 5 0 0 0-5 5v4a5 5 0 0 0 5 5h4v-7h-4m9 7V17l6 7 6-7v14" fill="none" stroke="#e5c28c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#06224D"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#1D5FD1" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Sora, Inter, Segoe UI, sans-serif" font-weight="800" font-size="24" letter-spacing="1">GM</text>
 </svg>
