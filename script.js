@@ -1,6 +1,6 @@
 "use strict";
 
-const themeKey = "gabriel-links-theme";
+const themeKey = "gabriel-links-theme-v2";
 const themeRoot = document.documentElement;
 
 try {
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeLabel = document.getElementById("theme-label");
 
   function updateThemeLabel() {
-    themeLabel.textContent = themeRoot.dataset.theme === "light" ? "Tema escuro" : "Tema claro";
+    themeLabel.textContent = themeRoot.dataset.theme === "light" ? "Modo escuro" : "Modo claro";
   }
 
   themeButton.addEventListener("click", () => {
